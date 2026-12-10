@@ -1,0 +1,94 @@
+[2026-12-10T14:40:23.271+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-10T14:40:23.280+0000] {taskinstance.py:2631} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: posts_pipeline.quality_check quality_failure_demo [queued]>
+[2026-12-10T14:40:23.283+0000] {taskinstance.py:2631} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: posts_pipeline.quality_check quality_failure_demo [queued]>
+[2026-12-10T14:40:23.283+0000] {taskinstance.py:2884} INFO - Starting attempt 1 of 1
+[2026-12-10T14:40:23.288+0000] {taskinstance.py:2907} INFO - Executing <Task(BashOperator): quality_check> on 2026-12-10 14:40:19+00:00
+[2026-12-10T14:40:23.291+0000] {standard_task_runner.py:72} INFO - Started process 457 to run task
+[2026-12-10T14:40:23.292+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'posts_pipeline', 'quality_check', 'quality_failure_demo', '--job-id', '21', '--raw', '--subdir', 'DAGS_FOLDER/posts_pipeline.py', '--cfg-path', '/tmp/tmpjiyosgb6']
+[2026-12-10T14:40:23.293+0000] {standard_task_runner.py:105} INFO - Job 21: Subtask quality_check
+[2026-12-10T14:40:23.309+0000] {task_command.py:467} INFO - Running <TaskInstance: posts_pipeline.quality_check quality_failure_demo [running]> on host 3d9179aab8b8
+[2026-12-10T14:40:23.341+0000] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='posts_pipeline' AIRFLOW_CTX_TASK_ID='quality_check' AIRFLOW_CTX_EXECUTION_DATE='2026-12-10T14:40:19+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='quality_failure_demo'
+[2026-12-10T14:40:23.341+0000] {taskinstance.py:740} INFO - ::endgroup::
+[2026-12-10T14:40:23.346+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-10T14:40:23.346+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', '/opt/dbt-venv/bin/python /opt/airflow/src/pipeline.py quality --simulate-failure']
+[2026-12-10T14:40:23.352+0000] {subprocess.py:99} INFO - Output:
+[2026-12-10T14:40:23.380+0000] {subprocess.py:106} INFO - Traceback (most recent call last):
+[2026-12-10T14:40:23.381+0000] {subprocess.py:106} INFO -   File "/opt/airflow/src/pipeline.py", line 242, in <module>
+[2026-12-10T14:40:23.381+0000] {subprocess.py:106} INFO -     main()
+[2026-12-10T14:40:23.381+0000] {subprocess.py:106} INFO -   File "/opt/airflow/src/pipeline.py", line 238, in main
+[2026-12-10T14:40:23.381+0000] {subprocess.py:106} INFO -     check_quality(args.simulate_failure)
+[2026-12-10T14:40:23.381+0000] {subprocess.py:106} INFO -   File "/opt/airflow/src/pipeline.py", line 170, in check_quality
+[2026-12-10T14:40:23.381+0000] {subprocess.py:106} INFO -     raise ValueError("Проверка unique failed: повторяющийся post_id")
+[2026-12-10T14:40:23.381+0000] {subprocess.py:106} INFO - ValueError: Проверка unique failed: повторяющийся post_id
+[2026-12-10T14:40:23.385+0000] {subprocess.py:110} INFO - Command exited with return code 1
+[2026-12-10T14:40:23.390+0000] {taskinstance.py:3336} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 771, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 742, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 424, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/bash.py", line 276, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2026-12-10T14:40:23.392+0000] {taskinstance.py:1242} INFO - Marking task as FAILED. dag_id=posts_pipeline, task_id=quality_check, run_id=quality_failure_demo, execution_date=20261210T144019, start_date=20261210T144023, end_date=20261210T144023
+[2026-12-10T14:40:23.402+0000] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2026-12-10T14:40:23.402+0000] {standard_task_runner.py:124} ERROR - Failed to execute job 21 for task quality_check (Bash command failed. The command returned a non-zero exit code 1.; 457)
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/task/task_runner/standard_task_runner.py", line 117, in _start_by_fork
+    ret = args.func(args, dag=self.dag)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/cli_config.py", line 49, in command
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/cli.py", line 116, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/task_command.py", line 483, in task_run
+    task_return_code = _run_task_by_selected_method(args, _dag, ti)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/task_command.py", line 256, in _run_task_by_selected_method
+    return _run_raw_task(args, ti)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/cli/commands/task_command.py", line 341, in _run_raw_task
+    return ti._run_raw_task(
+           ^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/session.py", line 97, in wrapper
+    return func(*args, session=session, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3029, in _run_raw_task
+    return _run_raw_task(
+           ^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 282, in _run_raw_task
+    TaskInstance._execute_task_with_callbacks(
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3184, in _execute_task_with_callbacks
+    result = self._execute_task(context, task_orig)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 3208, in _execute_task
+    return _execute_task(self, context, task_orig)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 771, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/taskinstance.py", line 742, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/models/baseoperator.py", line 424, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.11/site-packages/airflow/operators/bash.py", line 276, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2026-12-10T14:40:23.424+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 1
+[2026-12-10T14:40:23.433+0000] {taskinstance.py:3924} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2026-12-10T14:40:23.435+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: ods_posts
+    description: Текущее состояние постов после очистки и типизации.
+    columns:
+      - name: post_id
+        tests:
+          - unique
+          - not_null
+      - name: user_id
+        tests:
+          - not_null
+      - name: title
+        tests:
+          - not_null
+      - name: body
+        tests:
+          - not_null
+      - name: business_hash
+        tests:
+          - not_null

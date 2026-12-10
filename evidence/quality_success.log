@@ -1,0 +1,22 @@
+[2026-12-10T14:40:04.043+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-10T14:40:04.052+0000] {taskinstance.py:2631} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: posts_pipeline.quality_check repeat_batch_002 [queued]>
+[2026-12-10T14:40:04.055+0000] {taskinstance.py:2631} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: posts_pipeline.quality_check repeat_batch_002 [queued]>
+[2026-12-10T14:40:04.055+0000] {taskinstance.py:2884} INFO - Starting attempt 1 of 1
+[2026-12-10T14:40:04.059+0000] {taskinstance.py:2907} INFO - Executing <Task(BashOperator): quality_check> on 2026-12-10 14:40:00+00:00
+[2026-12-10T14:40:04.062+0000] {standard_task_runner.py:72} INFO - Started process 395 to run task
+[2026-12-10T14:40:04.064+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'posts_pipeline', 'quality_check', 'repeat_batch_002', '--job-id', '17', '--raw', '--subdir', 'DAGS_FOLDER/posts_pipeline.py', '--cfg-path', '/tmp/tmphxdmk7nj']
+[2026-12-10T14:40:04.064+0000] {standard_task_runner.py:105} INFO - Job 17: Subtask quality_check
+[2026-12-10T14:40:04.082+0000] {task_command.py:467} INFO - Running <TaskInstance: posts_pipeline.quality_check repeat_batch_002 [running]> on host 3d9179aab8b8
+[2026-12-10T14:40:04.113+0000] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='posts_pipeline' AIRFLOW_CTX_TASK_ID='quality_check' AIRFLOW_CTX_EXECUTION_DATE='2026-12-10T14:40:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='repeat_batch_002'
+[2026-12-10T14:40:04.113+0000] {taskinstance.py:740} INFO - ::endgroup::
+[2026-12-10T14:40:04.118+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-10T14:40:04.118+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', '/opt/dbt-venv/bin/python /opt/airflow/src/pipeline.py quality ']
+[2026-12-10T14:40:04.123+0000] {subprocess.py:99} INFO - Output:
+[2026-12-10T14:40:04.153+0000] {subprocess.py:106} INFO - Качество: успех; ods_rows=100, unique_post_id=100, not_null=100
+[2026-12-10T14:40:04.153+0000] {subprocess.py:106} INFO - SCD2: одна актуальная версия на post_id, пересечений интервалов нет, ODS = текущей версии
+[2026-12-10T14:40:04.157+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-10T14:40:04.168+0000] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2026-12-10T14:40:04.169+0000] {taskinstance.py:361} INFO - Marking task as SUCCESS. dag_id=posts_pipeline, task_id=quality_check, run_id=repeat_batch_002, execution_date=20261210T144000, start_date=20261210T144004, end_date=20261210T144004
+[2026-12-10T14:40:04.195+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-10T14:40:04.204+0000] {taskinstance.py:3924} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-12-10T14:40:04.205+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

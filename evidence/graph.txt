@@ -1,0 +1,12 @@
+DAG: posts_pipeline
+
+load_stg → dbt_build → quality_check → mark_complete
+
+Подтверждённые запуски:
+- demo_batch_001: success
+- repeat_batch_001: success
+- demo_batch_002: success
+- repeat_batch_002: success
+- quality_failure_demo: failed на quality_check; mark_complete = upstream_failed
+
+Полные статусы и время запусков: airflow_runs.txt.

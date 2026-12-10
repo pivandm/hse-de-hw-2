@@ -1,0 +1,21 @@
+[2026-12-10T14:38:35.705+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-10T14:38:35.712+0000] {taskinstance.py:2631} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: posts_pipeline.load_stg repeat_batch_001 [queued]>
+[2026-12-10T14:38:35.716+0000] {taskinstance.py:2631} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: posts_pipeline.load_stg repeat_batch_001 [queued]>
+[2026-12-10T14:38:35.716+0000] {taskinstance.py:2884} INFO - Starting attempt 1 of 2
+[2026-12-10T14:38:35.721+0000] {taskinstance.py:2907} INFO - Executing <Task(BashOperator): load_stg> on 2026-12-10 14:38:35+00:00
+[2026-12-10T14:38:35.724+0000] {standard_task_runner.py:72} INFO - Started process 179 to run task
+[2026-12-10T14:38:35.725+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'posts_pipeline', 'load_stg', 'repeat_batch_001', '--job-id', '6', '--raw', '--subdir', 'DAGS_FOLDER/posts_pipeline.py', '--cfg-path', '/tmp/tmpdlgwlqm4']
+[2026-12-10T14:38:35.726+0000] {standard_task_runner.py:105} INFO - Job 6: Subtask load_stg
+[2026-12-10T14:38:35.744+0000] {task_command.py:467} INFO - Running <TaskInstance: posts_pipeline.load_stg repeat_batch_001 [running]> on host 3d9179aab8b8
+[2026-12-10T14:38:35.780+0000] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='posts_pipeline' AIRFLOW_CTX_TASK_ID='load_stg' AIRFLOW_CTX_EXECUTION_DATE='2026-12-10T14:38:35+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='repeat_batch_001'
+[2026-12-10T14:38:35.780+0000] {taskinstance.py:740} INFO - ::endgroup::
+[2026-12-10T14:38:35.785+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-10T14:38:35.786+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', '/opt/dbt-venv/bin/python /opt/airflow/src/pipeline.py load "$BATCH_ID" --run-id "$RUN_ID"']
+[2026-12-10T14:38:35.791+0000] {subprocess.py:99} INFO - Output:
+[2026-12-10T14:38:35.822+0000] {subprocess.py:106} INFO - STG: batch_id=batch_001, rows=100, sha256=c31ff3c64a22d5d866dd7a7937f22ce657511e20d11abcb873c96327f51bea28, repeat=True
+[2026-12-10T14:38:35.827+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-10T14:38:35.838+0000] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2026-12-10T14:38:35.839+0000] {taskinstance.py:361} INFO - Marking task as SUCCESS. dag_id=posts_pipeline, task_id=load_stg, run_id=repeat_batch_001, execution_date=20261210T143835, start_date=20261210T143835, end_date=20261210T143835
+[2026-12-10T14:38:35.857+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-10T14:38:35.868+0000] {taskinstance.py:3924} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-12-10T14:38:35.869+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: stg
+    schema: stg
+    tables:
+      - name: posts_raw
+      - name: current_batch

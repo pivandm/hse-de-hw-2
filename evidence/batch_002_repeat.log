@@ -1,0 +1,48 @@
+[2026-12-10T14:40:02.125+0000] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2026-12-10T14:40:02.136+0000] {taskinstance.py:2631} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: posts_pipeline.dbt_build repeat_batch_002 [queued]>
+[2026-12-10T14:40:02.140+0000] {taskinstance.py:2631} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: posts_pipeline.dbt_build repeat_batch_002 [queued]>
+[2026-12-10T14:40:02.140+0000] {taskinstance.py:2884} INFO - Starting attempt 1 of 2
+[2026-12-10T14:40:02.145+0000] {taskinstance.py:2907} INFO - Executing <Task(BashOperator): dbt_build> on 2026-12-10 14:40:00+00:00
+[2026-12-10T14:40:02.149+0000] {standard_task_runner.py:72} INFO - Started process 380 to run task
+[2026-12-10T14:40:02.150+0000] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'posts_pipeline', 'dbt_build', 'repeat_batch_002', '--job-id', '16', '--raw', '--subdir', 'DAGS_FOLDER/posts_pipeline.py', '--cfg-path', '/tmp/tmpv1qfsaf3']
+[2026-12-10T14:40:02.151+0000] {standard_task_runner.py:105} INFO - Job 16: Subtask dbt_build
+[2026-12-10T14:40:02.172+0000] {task_command.py:467} INFO - Running <TaskInstance: posts_pipeline.dbt_build repeat_batch_002 [running]> on host 3d9179aab8b8
+[2026-12-10T14:40:02.211+0000] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='posts_pipeline' AIRFLOW_CTX_TASK_ID='dbt_build' AIRFLOW_CTX_EXECUTION_DATE='2026-12-10T14:40:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='repeat_batch_002'
+[2026-12-10T14:40:02.211+0000] {taskinstance.py:740} INFO - ::endgroup::
+[2026-12-10T14:40:02.217+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-10T14:40:02.217+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', '/opt/dbt-venv/bin/dbt build --project-dir /opt/airflow/dbt --profiles-dir /opt/airflow/dbt']
+[2026-12-10T14:40:02.223+0000] {subprocess.py:99} INFO - Output:
+[2026-12-10T14:40:02.824+0000] {subprocess.py:106} INFO - [0m14:40:02  Running with dbt=1.9.8
+[2026-12-10T14:40:02.916+0000] {subprocess.py:106} INFO - [0m14:40:02  Registered adapter: postgres=1.9.1
+[2026-12-10T14:40:03.085+0000] {subprocess.py:106} INFO - [0m14:40:03  Found 1 model, 1 snapshot, 6 data tests, 2 sources, 435 macros
+[2026-12-10T14:40:03.086+0000] {subprocess.py:106} INFO - [0m14:40:03
+[2026-12-10T14:40:03.086+0000] {subprocess.py:106} INFO - [0m14:40:03  Concurrency: 2 threads (target='dev')
+[2026-12-10T14:40:03.086+0000] {subprocess.py:106} INFO - [0m14:40:03
+[2026-12-10T14:40:03.128+0000] {subprocess.py:106} INFO - [0m14:40:03  1 of 8 START sql incremental model ods.posts ................................... [RUN]
+[2026-12-10T14:40:03.236+0000] {subprocess.py:106} INFO - [0m14:40:03  1 of 8 OK created sql incremental model ods.posts .............................. [[32mINSERT 0 0[0m in 0.11s]
+[2026-12-10T14:40:03.237+0000] {subprocess.py:106} INFO - [0m14:40:03  2 of 8 START test not_null_ods_posts_body ...................................... [RUN]
+[2026-12-10T14:40:03.238+0000] {subprocess.py:106} INFO - [0m14:40:03  3 of 8 START test not_null_ods_posts_business_hash ............................. [RUN]
+[2026-12-10T14:40:03.261+0000] {subprocess.py:106} INFO - [0m14:40:03  2 of 8 PASS not_null_ods_posts_body ............................................ [[32mPASS[0m in 0.02s]
+[2026-12-10T14:40:03.261+0000] {subprocess.py:106} INFO - [0m14:40:03  3 of 8 PASS not_null_ods_posts_business_hash ................................... [[32mPASS[0m in 0.02s]
+[2026-12-10T14:40:03.262+0000] {subprocess.py:106} INFO - [0m14:40:03  4 of 8 START test not_null_ods_posts_post_id ................................... [RUN]
+[2026-12-10T14:40:03.262+0000] {subprocess.py:106} INFO - [0m14:40:03  5 of 8 START test not_null_ods_posts_title ..................................... [RUN]
+[2026-12-10T14:40:03.275+0000] {subprocess.py:106} INFO - [0m14:40:03  4 of 8 PASS not_null_ods_posts_post_id ......................................... [[32mPASS[0m in 0.01s]
+[2026-12-10T14:40:03.276+0000] {subprocess.py:106} INFO - [0m14:40:03  5 of 8 PASS not_null_ods_posts_title ........................................... [[32mPASS[0m in 0.01s]
+[2026-12-10T14:40:03.277+0000] {subprocess.py:106} INFO - [0m14:40:03  6 of 8 START test not_null_ods_posts_user_id ................................... [RUN]
+[2026-12-10T14:40:03.277+0000] {subprocess.py:106} INFO - [0m14:40:03  7 of 8 START test unique_ods_posts_post_id ..................................... [RUN]
+[2026-12-10T14:40:03.289+0000] {subprocess.py:106} INFO - [0m14:40:03  7 of 8 PASS unique_ods_posts_post_id ........................................... [[32mPASS[0m in 0.01s]
+[2026-12-10T14:40:03.290+0000] {subprocess.py:106} INFO - [0m14:40:03  6 of 8 PASS not_null_ods_posts_user_id ......................................... [[32mPASS[0m in 0.01s]
+[2026-12-10T14:40:03.291+0000] {subprocess.py:106} INFO - [0m14:40:03  8 of 8 START snapshot dds.posts_history ........................................ [RUN]
+[2026-12-10T14:40:03.366+0000] {subprocess.py:106} INFO - [0m14:40:03  8 of 8 OK snapshotted dds.posts_history ........................................ [[32mINSERT 0 0[0m in 0.08s]
+[2026-12-10T14:40:03.371+0000] {subprocess.py:106} INFO - [0m14:40:03
+[2026-12-10T14:40:03.371+0000] {subprocess.py:106} INFO - [0m14:40:03  Finished running 1 incremental model, 1 snapshot, 6 data tests in 0 hours 0 minutes and 0.28 seconds (0.28s).
+[2026-12-10T14:40:03.384+0000] {subprocess.py:106} INFO - [0m14:40:03
+[2026-12-10T14:40:03.384+0000] {subprocess.py:106} INFO - [0m14:40:03  [32mCompleted successfully[0m
+[2026-12-10T14:40:03.384+0000] {subprocess.py:106} INFO - [0m14:40:03
+[2026-12-10T14:40:03.384+0000] {subprocess.py:106} INFO - [0m14:40:03  Done. PASS=8 WARN=0 ERROR=0 SKIP=0 TOTAL=8
+[2026-12-10T14:40:03.504+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-10T14:40:03.515+0000] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2026-12-10T14:40:03.516+0000] {taskinstance.py:361} INFO - Marking task as SUCCESS. dag_id=posts_pipeline, task_id=dbt_build, run_id=repeat_batch_002, execution_date=20261210T144000, start_date=20261210T144002, end_date=20261210T144003
+[2026-12-10T14:40:03.564+0000] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2026-12-10T14:40:03.574+0000] {taskinstance.py:3924} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2026-12-10T14:40:03.575+0000] {local_task_job_runner.py:245} INFO - ::endgroup::

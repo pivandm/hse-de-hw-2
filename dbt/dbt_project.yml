@@ -1,0 +1,18 @@
+name: posts_pipeline
+config-version: 2
+profile: posts_pipeline
+require-dbt-version: [">=1.9.0", "<1.10.0"]
+model-paths: [models]
+snapshot-paths: [snapshots]
+test-paths: [data_tests]
+clean-targets: [target, logs]
+
+models:
+  posts_pipeline:
+    ods:
+      +schema: ods
+      +materialized: incremental
+
+snapshots:
+  posts_pipeline:
+    +target_schema: dds
